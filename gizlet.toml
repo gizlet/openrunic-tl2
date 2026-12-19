@@ -1,0 +1,110 @@
+id = "io.gizlet.openrunic-tl2"
+name = "Torchlight II"
+version = "0.7.1"
+kind = "app"
+category = "game"
+platform = "port"
+subcategories = ["rpg", "action"]
+description = "Requires Gizlet OS 0.24.2 or later. Clean-room OpenRunic launcher shell for Torchlight II on handhelds. Bundles zero copyrighted game files; supply your own PC/Steam/GOG installation on TF2/TF1 for automatic read-only mounting."
+color = "#d9822b"
+license = "MIT"
+runtime = 1
+icon = "store/icon.png"
+cover = "store/cover.jpg"
+screenshots = [
+  "store/screenshots/scene.jpg",
+  "store/screenshots/vista.jpg",
+]
+
+[names]
+zh-CN = "火炬之光 2"
+zh-TW = "火炬之光 2"
+
+[descriptions]
+zh-CN = "需质子 OS 0.24.2 或更高版本。《火炬之光 2》纯净室 OpenRunic 引擎掌机启动壳，不含任何版权游戏素材。将你自备的正版 PC / Steam / GOG 安装目录放入 TF2/TF1 卡后扫描，即可自动只读挂载并游玩。"
+zh-TW = "需質子 OS 0.24.2 或更新版本。《火炬之光 2》純淨室 OpenRunic 引擎掌機啟動殼，不含任何版權遊戲素材。將你自備的正版 PC / Steam / GOG 安裝目錄放入 TF2/TF1 卡後掃描，即可自動唯讀掛載遊玩。"
+
+[about]
+en = "store/about.en.md"
+zh-CN = "store/about.zh-CN.md"
+
+[links]
+website = "https://github.com/gizlet/openrunic"
+
+[[controls]]
+button = "dpad"
+action = "Move / Navigate menus (Left stick + D-Pad)"
+actions = { zh-CN = "移动与菜单导航（左摇杆 / 方向键）", zh-TW = "移動與選單導航（左搖桿 / 方向鍵）" }
+
+[[controls]]
+button = "a"
+action = "Attack, interact, talk or confirm"
+actions = { zh-CN = "攻击、交互、对话或确认", zh-TW = "攻擊、互動、對話或確認" }
+
+[[controls]]
+button = "x"
+action = "Melee combo attack"
+actions = { zh-CN = "近战连击", zh-TW = "近戰連擊" }
+
+[[controls]]
+button = "y"
+action = "Hotbar skill 1"
+actions = { zh-CN = "快捷技能 1", zh-TW = "快捷技能 1" }
+
+[[controls]]
+button = "b"
+action = "Hotbar skill 2 / Go back"
+actions = { zh-CN = "快捷技能 2 / 返回", zh-TW = "快捷技能 2 / 返回" }
+
+[[controls]]
+button = "l"
+action = "Rotate camera (L1) / Health potion (L2)"
+actions = { zh-CN = "旋转视角（L1）/ 生命药水（L2）", zh-TW = "旋轉視角（L1）/ 生命藥水（L2）" }
+
+[[controls]]
+button = "r"
+action = "Rotate camera (R1) / Mana potion (R2)"
+actions = { zh-CN = "旋转视角（R1）/ 法力药水（R2）", zh-TW = "旋轉視角（R1）/ 法力藥水（R2）" }
+
+[[controls]]
+button = "start"
+action = "Pause, save and options menu"
+actions = { zh-CN = "暂停、存档与设置菜单", zh-TW = "暫停、存檔與設定選單" }
+
+[[controls]]
+button = "select"
+action = "Character, pack and skills"
+actions = { zh-CN = "角色、背包与技能", zh-TW = "角色、背包與技能" }
+
+[[assets]]
+name = "gamedata"
+title = "Torchlight II Game Data"
+titles = { zh-CN = "《火炬之光 2》游戏数据", zh-TW = "《火炬之光 2》遊戲資料" }
+mount = "Data"
+kind = "dir"
+download = false
+required = true
+
+# Channel 1: PC / Steam / GOG installation folder (PAKS/DATA.PAK + PAKS/DATA.PAK.MAN)
+[[assets.detect]]
+steam_app_id = 200710
+dirs = ["Torchlight II", "Torchlight 2", "torchlight2", "torchlight-ii", "TL2", "openrunic-tl2", "openrunic-data"]
+files = ["PAKS/DATA.PAK", "PAKS/DATA.PAK.MAN"]
+checks = [
+  { file = "PAKS/DATA.PAK", min_bytes = 100000000 },
+  { file = "PAKS/DATA.PAK.MAN", min_bytes = 1000000 },
+]
+
+# Channel 2: Installation pre-packed with `openrunic pack` (ETC2 textures + LOD meshes), any folder name
+[[assets.detect]]
+files = [".openrunic/pack.json", "PAKS/DATA.PAK", "PAKS/DATA.PAK.MAN"]
+checks = [
+  { file = "PAKS/DATA.PAK", min_bytes = 100000000 },
+]
+
+[[packages]]
+target = "aarch64-unknown-linux-gnu"
+tier = "lite"
+runner = "github.com/gizlet/openrunic"
+entry = "Data/PAKS/DATA.PAK"
+assets = ["gamedata"]
